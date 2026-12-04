@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.3](https://github.com/dsswift/cli-exchange/compare/v1.4.2...v1.4.3) (2026-12-04)
+
+### Bug Fixes
+
+* **cli-exchange:** list recurring meeting occurrences ([5f12637](https://github.com/dsswift/cli-exchange/commit/5f126372bd3279d86f9c4ccccabccfb34dcba921))
+
 ## [1.4.2](https://github.com/dsswift/cli-exchange/compare/v1.4.1...v1.4.2) (2026-11-23)
 
 ### Bug Fixes
