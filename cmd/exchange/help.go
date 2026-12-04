@@ -244,11 +244,11 @@ var commands = map[string]CommandHelp{
 	},
 	"calendar-event-list": {
 		Name:        "calendar event list",
-		Description: "List calendar events",
+		Description: "List calendar events, with each recurring meeting's occurrences",
 		Flags: []FlagHelp{
 			{Name: "--calendar", Type: "string", Description: "Calendar ID (default: primary)"},
-			{Name: "--start", Type: "string", Description: "From date (YYYY-MM-DD)"},
-			{Name: "--end", Type: "string", Description: "To date (YYYY-MM-DD)"},
+			{Name: "--start", Type: "string", Description: "From date (YYYY-MM-DD, default: today)"},
+			{Name: "--end", Type: "string", Description: "Last day read, inclusive (YYYY-MM-DD, default: a year on)"},
 			{Name: "--limit", Type: "int", Default: "25", Description: "Max results to return"},
 		},
 		Examples: []string{

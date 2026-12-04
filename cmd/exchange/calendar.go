@@ -47,16 +47,14 @@ func cmdCalendarEventList(f flags) int {
 		Limit:      f.limit,
 	}
 
+	opts.Start = tzSvc.Today()
 	if f.start != "" {
 		t, err := tzSvc.ParseDate(f.start)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error: %s\n", err)
 			return 1
 		}
-		opts.StartDate = &t
-	} else {
-		t := tzSvc.Today()
-		opts.StartDate = &t
+		opts.Start = t
 	}
 	if f.end != "" {
 		t, err := tzSvc.ParseDate(f.end)
@@ -64,7 +62,8 @@ func cmdCalendarEventList(f flags) int {
 			fmt.Fprintf(os.Stderr, "Error: %s\n", err)
 			return 1
 		}
-		opts.EndDate = &t
+		// --end names the last day read, so the window runs to its end.
+		opts.End = t.AddDate(0, 0, 1)
 	}
 
 	events, err := client.ListEvents(opts)

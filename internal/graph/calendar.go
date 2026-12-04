@@ -26,20 +26,33 @@ func (c *GraphClient) ListCalendars() ([]Calendar, error) {
 	return resp.Value, nil
 }
 
+// ListEventsOptions bounds a calendar view. End is exclusive; a zero End
+// reads a year past Start.
 type ListEventsOptions struct {
 	CalendarID string
-	StartDate  *time.Time
-	EndDate    *time.Time
+	Start      time.Time
+	End        time.Time
 	Limit      int
 }
 
+// ListEvents reads the calendar view, which expands each recurring series
+// into its occurrences within the window. The plain events list holds only a
+// series' master, dated at its first occurrence, so it misses recurring
+// meetings.
 func (c *GraphClient) ListEvents(opts ListEventsOptions) ([]Event, error) {
-	path := "/me/calendar/events"
+	path := "/me/calendarView"
 	if opts.CalendarID != "" {
-		path = fmt.Sprintf("/me/calendars/%s/events", opts.CalendarID)
+		path = fmt.Sprintf("/me/calendars/%s/calendarView", opts.CalendarID)
+	}
+
+	end := opts.End
+	if end.IsZero() {
+		end = opts.Start.AddDate(1, 0, 0)
 	}
 
 	params := url.Values{}
+	params.Set("startDateTime", opts.Start.UTC().Format(time.RFC3339))
+	params.Set("endDateTime", end.UTC().Format(time.RFC3339))
 	params.Set("$select", eventSelectFields)
 	params.Set("$orderby", "start/dateTime asc")
 
@@ -51,22 +64,6 @@ func (c *GraphClient) ListEvents(opts ListEventsOptions) ([]Event, error) {
 		limit = 100
 	}
 	params.Set("$top", fmt.Sprintf("%d", limit))
-
-	var filters []string
-	if opts.StartDate != nil {
-		filters = append(filters, fmt.Sprintf("start/dateTime ge '%s'", opts.StartDate.Format(time.RFC3339)))
-	}
-	if opts.EndDate != nil {
-		filters = append(filters, fmt.Sprintf("end/dateTime le '%s'", opts.EndDate.Format(time.RFC3339)))
-	}
-
-	if len(filters) > 0 {
-		filter := filters[0]
-		for _, f := range filters[1:] {
-			filter += " and " + f
-		}
-		params.Set("$filter", filter)
-	}
 
 	data, err := c.do("GET", path, params, nil)
 	if err != nil {

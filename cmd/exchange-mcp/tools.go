@@ -71,7 +71,7 @@ type ListAttachmentsInput struct {
 type ListEventsInput struct {
 	CalendarID string `json:"calendar_id,omitempty" jsonschema:"Calendar ID (default: primary)"`
 	StartDate  string `json:"start_date,omitempty"  jsonschema:"Start date (YYYY-MM-DD)"`
-	EndDate    string `json:"end_date,omitempty"    jsonschema:"End date (YYYY-MM-DD)"`
+	EndDate    string `json:"end_date,omitempty"    jsonschema:"Last day read, inclusive (YYYY-MM-DD)"`
 	Limit      int    `json:"limit,omitempty"       jsonschema:"Max results"`
 }
 
@@ -149,7 +149,7 @@ func registerTools(s *mcp.Server) {
 
 	mcp.AddTool(s, &mcp.Tool{
 		Name:        "list_events",
-		Description: "List calendar events with optional date range and calendar filters",
+		Description: "List calendar events in a date range, with each recurring meeting's occurrences",
 	}, handleListEvents)
 
 	mcp.AddTool(s, &mcp.Tool{
