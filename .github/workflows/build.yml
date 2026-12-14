@@ -58,6 +58,8 @@ jobs:
         with:
           name: exchange-${{ matrix.goos }}-${{ matrix.goarch }}
           path: exchange-*
+          # The release job takes these in the same run; keep them no longer.
+          retention-days: 1
 
   release:
     needs: build
