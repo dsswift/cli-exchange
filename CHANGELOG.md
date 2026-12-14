@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.4](https://github.com/dsswift/cli-exchange/compare/v1.4.3...v1.4.4) (2026-12-14)
+
+### Bug Fixes
+
+* **cli-exchange:** build on go 1.26.12 ([d279bb5](https://github.com/dsswift/cli-exchange/commit/d279bb5548415085520f87eda993c5d513be5d82))
+
 ## [1.4.3](https://github.com/dsswift/cli-exchange/compare/v1.4.2...v1.4.3) (2026-12-04)
 
 ### Bug Fixes
